@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Читай-Город — Книги</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f7f7f7; }
+        h1 { color: #2c3e50; }
+
+        form.filters {
+            background: #fff; padding: 15px; border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px;
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+        }
+        form.filters input[type="text"],
+        form.filters input[type="number"],
+        form.filters select {
+            padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px;
+        }
+        form.filters select[multiple] {
+            min-width: 160px;
+        }
+        form.filters button {
+            padding: 6px 16px; background: #3498db; color: #fff;
+            border: none; border-radius: 4px; cursor: pointer;
+        }
+        form.filters button:hover { background: #2980b9; }
+        form.filters a.reset {
+            padding: 6px 12px; color: #e74c3c; text-decoration: none;
+            border: 1px solid #e74c3c; border-radius: 4px;
+        }
+
+        .result-count { margin: 10px 0; font-weight: bold; color: #34495e; }
+
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 8px 12px; border-bottom: 1px solid #eee; text-align: left; }
+        th { background: #34495e; color: #fff; }
+        tr:hover { background: #f1f1f1; }
+
+        .empty { padding: 20px; background: #fff; border-radius: 8px; color: #c0392b; }
+        .in-stock { color: #27ae60; font-weight: bold; }
+        .out-stock { color: #c0392b; }
+
+        .pagination { margin-top: 15px; display: flex; gap: 15px; align-items: center; }
+        .pagination a { color: #3498db; text-decoration: none; }
+        .pagination span { color: #34495e; }
+    </style>
+</head>
+<body>
+    <h1>📚 Читай-Город — каталог книг</h1>
+
+    <form method="get" action="/" class="filters">
+        <input type="text" name="q" placeholder="Поиск по названию или автору"
+               value="{{ filters.q }}">
+
+        <select name="genre" multiple size="4" title="Жанры (Ctrl/Cmd для мультивыбора)">
+            {% for g in genres %}
+                <option value="{{ g.id }}"
+                    {% if g.id|stringformat:"s" in filters.genres %}selected{% endif %}>
+                    {{ g.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <input type="number" name="year" placeholder="Год издания"
+               value="{{ filters.year }}" min="1">
+
+        <input type="number" name="price_min" placeholder="Цена от"
+               value="{{ filters.price_min }}" step="0.01" min="0">
+
+        <input type="number" name="price_max" placeholder="Цена до"
+               value="{{ filters.price_max }}" step="0.01" min="0">
+
+        <select name="sort">
+            <option value="">Сортировка</option>
+            <option value="price_asc" {% if filters.sort == "price_asc" %}selected{% endif %}>Цена (возр.)</option>
+            <option value="price_desc" {% if filters.sort == "price_desc" %}selected{% endif %}>Цена (убыв.)</option>
+            <option value="year" {% if filters.sort == "year" %}selected{% endif %}>Год издания</option>
+            <option value="title" {% if filters.sort == "title" %}selected{% endif %}>Название</option>
+        </select>
+
+        <label>
+            <input type="checkbox" name="in_stock"
+                   {% if filters.in_stock %}checked{% endif %}>
+            Только в наличии
+        </label>
+
+        <button type="submit">Найти</button>
+        <a href="/" class="reset">Сбросить</a>
+    </form>
+
+    <p class="result-count">Найдено: {{ total_count }} книг</p>
+
+    {% if books %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Автор</th>
+                    <th>Жанр</th>
+                    <th>Цена, ₽</th>
+                    <th>Год</th>
+                    <th>Наличие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                    <tr>
+                        <td>{{ book.title }}</td>
+                        <td>{{ book.author }}</td>
+                        <td>{{ book.genre.name|default:"—" }}</td>
+                        <td>{{ book.price }}</td>
+                        <td>{{ book.year_pub }}</td>
+                        <td>
+                            {% if book.in_stock %}
+                                <span class="in-stock">В наличии</span>
+                            {% else %}
+                                <span class="out-stock">Нет</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if page_obj.has_other_pages %}
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}{% if querystring %}&{{ querystring }}{% endif %}">← Назад</a>
+                {% endif %}
+                <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{% if querystring %}&{{ querystring }}{% endif %}">Вперёд →</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="empty">По вашему запросу ничего не найдено 😢</div>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,31 @@
+[
+  {"model": "books.author", "pk": 1, "fields": {"first_name": "Лев", "last_name": "Толстой", "country": "Россия"}},
+  {"model": "books.author", "pk": 2, "fields": {"first_name": "Фёдор", "last_name": "Достоевский", "country": "Россия"}},
+  {"model": "books.author", "pk": 3, "fields": {"first_name": "Джордж", "last_name": "Оруэлл", "country": "Великобритания"}},
+  {"model": "books.author", "pk": 4, "fields": {"first_name": "Эрих", "last_name": "Ремарк", "country": "Германия"}},
+  {"model": "books.author", "pk": 5, "fields": {"first_name": "Джоан", "last_name": "Роулинг", "country": "Великобритания"}},
+  {"model": "books.author", "pk": 6, "fields": {"first_name": "Рэй", "last_name": "Брэдбери", "country": "США"}},
+
+  {"model": "books.genre", "pk": 1, "fields": {"name": "Роман"}},
+  {"model": "books.genre", "pk": 2, "fields": {"name": "Фантастика"}},
+  {"model": "books.genre", "pk": 3, "fields": {"name": "Детектив"}},
+  {"model": "books.genre", "pk": 4, "fields": {"name": "Фэнтези"}},
+  {"model": "books.genre", "pk": 5, "fields": {"name": "Классика"}},
+  {"model": "books.genre", "pk": 6, "fields": {"name": "Антиутопия"}},
+
+  {"model": "books.book", "pk": 1, "fields": {"title": "Война и мир", "author": 1, "genre": 5, "price": "1200.00", "year_pub": 1869, "in_stock": true}},
+  {"model": "books.book", "pk": 2, "fields": {"title": "Анна Каренина", "author": 1, "genre": 1, "price": "950.00", "year_pub": 1877, "in_stock": true}},
+  {"model": "books.book", "pk": 3, "fields": {"title": "Преступление и наказание", "author": 2, "genre": 5, "price": "890.00", "year_pub": 1866, "in_stock": true}},
+  {"model": "books.book", "pk": 4, "fields": {"title": "Идиот", "author": 2, "genre": 1, "price": "780.00", "year_pub": 1869, "in_stock": false}},
+  {"model": "books.book", "pk": 5, "fields": {"title": "1984", "author": 3, "genre": 6, "price": "650.00", "year_pub": 1949, "in_stock": true}},
+  {"model": "books.book", "pk": 6, "fields": {"title": "Скотный двор", "author": 3, "genre": 6, "price": "480.00", "year_pub": 1945, "in_stock": true}},
+  {"model": "books.book", "pk": 7, "fields": {"title": "На западном фронте без перемен", "author": 4, "genre": 1, "price": "720.00", "year_pub": 1929, "in_stock": true}},
+  {"model": "books.book", "pk": 8, "fields": {"title": "Три товарища", "author": 4, "genre": 1, "price": "690.00", "year_pub": 1936, "in_stock": false}},
+  {"model": "books.book", "pk": 9, "fields": {"title": "Гарри Поттер и философский камень", "author": 5, "genre": 4, "price": "850.00", "year_pub": 1997, "in_stock": true}},
+  {"model": "books.book", "pk": 10, "fields": {"title": "Гарри Поттер и Тайная комната", "author": 5, "genre": 4, "price": "830.00", "year_pub": 1998, "in_stock": true}},
+  {"model": "books.book", "pk": 11, "fields": {"title": "451 градус по Фаренгейту", "author": 6, "genre": 2, "price": "560.00", "year_pub": 1953, "in_stock": true}},
+  {"model": "books.book", "pk": 12, "fields": {"title": "Марсианские хроники", "author": 6, "genre": 2, "price": "610.00", "year_pub": 1950, "in_stock": false}},
+  {"model": "books.book", "pk": 13, "fields": {"title": "Вино из одуванчиков", "author": 6, "genre": 1, "price": "540.00", "year_pub": 1957, "in_stock": true}},
+  {"model": "books.book", "pk": 14, "fields": {"title": "Убийство в Восточном экспрессе", "author": 5, "genre": 3, "price": "620.00", "year_pub": 1934, "in_stock": true}},
+  {"model": "books.book", "pk": 15, "fields": {"title": "Десять негритят", "author": 5, "genre": 3, "price": "590.00", "year_pub": 1939, "in_stock": true}}
+]
